@@ -1,0 +1,136 @@
+/* ================= Playful navbar ================= */
+.nav{transition:transform .6s var(--ease),background .4s,box-shadow .4s,inset .5s var(--ease),padding .5s var(--ease),border-radius .5s var(--ease)}
+.nav.scrolled{inset:.6rem clamp(.6rem,2.5vw,2rem) auto;padding-block:.45rem;border-radius:999px;
+  background:rgba(255,245,238,.9);
+  box-shadow:0 14px 34px -18px rgba(42,26,31,.45),inset 0 0 0 1.5px rgba(42,26,31,.08)}
+.nav.hide{transform:translateY(calc(-100% - 1.5rem))}
+
+/* logo wiggle */
+.brand img{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover img{transform:rotate(-14deg) scale(1.08)}
+.brand-text{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.brand:hover .brand-text{transform:rotate(-2deg) translateX(2px)}
+
+/* link capsule + springy pill */
+.nav-links{position:relative;gap:.15rem;padding:.35rem;border-radius:999px;background:rgba(42,26,31,.05)}
+.nav-links a{position:relative;z-index:1;padding:.45rem 1rem;border-radius:999px;transition:color .3s}
+.nav-links a::after{content:none}
+.nav-links a.active{color:inherit}
+.nav-links a.on{color:#fff}
+.nav-links a:nth-child(1){--c:var(--marigold)}
+.nav-links a:nth-child(2){--c:var(--lotus)}
+.nav-links a:nth-child(3){--c:#BFE3C9}
+.nav-links a:nth-child(4){--c:var(--marigold)}
+.nav-links a:nth-child(5){--c:var(--lotus)}
+.nav-links a:nth-child(6){--c:#BFE3C9}
+/* little flower sticker on the pill */
+.nav-links a::before{content:"✿";position:absolute;top:-.45rem;right:-.15rem;font-size:.85rem;line-height:1;color:var(--c);
+  transform:scale(0) rotate(-120deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.nav-links a.on::before{transform:scale(1) rotate(0)}
+.nav-blob{position:absolute;left:0;top:.35rem;bottom:.35rem;z-index:0;border-radius:999px;background:var(--rani);
+  box-shadow:0 6px 16px -6px rgba(229,21,122,.6);
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1),width .55s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.nav-links a:focus-visible{outline:2px dashed var(--rani);outline-offset:2px}
+
+/* jelly buttons + bouncing cart count */
+.icon-btn:hover{animation:jelly .6s}
+@keyframes jelly{0%,100%{transform:scale(1)}30%{transform:scale(1.18,.85)}50%{transform:scale(.88,1.12)}70%{transform:scale(1.06,.95)}}
+.cart-count{box-shadow:0 0 0 2px var(--cream)}
+.cart-count.bump{animation:bump .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bump{0%{transform:scale(.3)}50%{transform:scale(1.35) rotate(-12deg)}100%{transform:scale(1)}}
+
+/* mobile menu */
+.mmenu{counter-reset:m;background-color:var(--leaf);
+  background-image:radial-gradient(rgba(255,255,255,.08) 2px,transparent 2.5px);background-size:26px 26px}
+.mmenu a{width:fit-content;opacity:0;transform:translateY(40px) rotate(-6deg);
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1),opacity .5s,color .3s;transition-delay:calc(.15s + var(--i,0) * .06s)}
+.mmenu a::before{counter-increment:m;content:"0" counter(m);font-family:var(--f-script);font-size:1.1rem;color:var(--marigold);margin-right:.7rem;vertical-align:super}
+.mmenu.open a{opacity:1;transform:none}
+.mmenu.open a:hover{transition-delay:0s;color:var(--marigold);transform:translateX(10px) rotate(-2deg)}
+.mmenu a.cur{color:var(--marigold)}
+.mmenu .close{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.mmenu .close:hover{transform:rotate(90deg) scale(1.15)}
+
+/* navbar sitting on the coloured home hero */
+body.kh-on .nav:not(.scrolled){color:#fff}
+body.kh-on .nav:not(.scrolled) .nav-links{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+body.kh-on .nav:not(.scrolled) .nav-blob{background:#fff;box-shadow:none}
+body.kh-on .nav:not(.scrolled) .nav-links a.on{color:var(--ink)}
+body.kh-on .nav:not(.scrolled) .nav-links a::before{color:var(--rani)}
+body.kh-on .nav:not(.scrolled) .icon-btn{background:rgba(255,255,255,.16);color:#fff}
+body.kh-on .nav:not(.scrolled) .icon-btn.light{background:transparent;box-shadow:inset 0 0 0 1.5px #fff}
+body.kh-on .nav:not(.scrolled) .icon-btn:hover{background:#fff;color:var(--ink)}
+
+/* ================= Sticker chips ================= */
+.chips{gap:.7rem;padding:.3rem 0}
+.chip{--c:var(--cream2);--t:0deg;background:var(--c);color:var(--ink);
+  box-shadow:inset 0 0 0 2px var(--ink),3px 3px 0 var(--ink);
+  transform:rotate(var(--t));
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .3s,color .3s;
+  animation:chipPop .6s cubic-bezier(.34,1.56,.64,1) backwards}
+.chip:nth-child(6n+1){--c:#FCD3E5;--t:-2deg}
+.chip:nth-child(6n+2){--c:#FFE7A6;--t:1.5deg}
+.chip:nth-child(6n+3){--c:#CFE8D5;--t:-1deg}
+.chip:nth-child(6n+4){--c:#FFD2BE;--t:2deg}
+.chip:nth-child(6n+5){--c:#E6DBFF;--t:-1.5deg}
+.chip:nth-child(6n+6){--c:#C8E6F2;--t:1deg}
+.chip:nth-child(2){animation-delay:.05s}.chip:nth-child(3){animation-delay:.1s}
+.chip:nth-child(4){animation-delay:.15s}.chip:nth-child(5){animation-delay:.2s}
+.chip:nth-child(6){animation-delay:.25s}.chip:nth-child(7){animation-delay:.3s}
+.chip:nth-child(8){animation-delay:.35s}.chip:nth-child(9){animation-delay:.4s}
+
+.chip:hover{background:var(--c);transform:rotate(0) translate(-2px,-3px);box-shadow:inset 0 0 0 2px var(--ink),5px 6px 0 var(--ink)}
+.chip:active{transform:translate(2px,2px);box-shadow:inset 0 0 0 2px var(--ink),1px 1px 0 var(--ink)}
+.chip.active,.chip.active:hover{background:var(--rani);color:#fff;transform:translate(2px,2px);
+  box-shadow:inset 0 0 0 2px var(--ink),1px 1px 0 var(--ink)}
+.chip.active{animation:chipJelly .55s cubic-bezier(.34,1.56,.64,1)}
+.chip.active::before{content:"✿";display:inline-block;margin-right:.4rem;color:var(--marigold);animation:spin 6s linear infinite}
+.chip:focus-visible{outline:3px dashed var(--rani);outline-offset:3px}
+.sub-chips .chip{box-shadow:inset 0 0 0 1.5px var(--ink),2px 2px 0 var(--ink)}
+
+@keyframes chipPop{from{opacity:0;transform:translateY(14px) scale(.6) rotate(-10deg)}}
+@keyframes chipJelly{
+  0%{transform:translate(2px,2px) scale(1)}
+  30%{transform:translate(2px,2px) scale(1.12,.88)}
+  55%{transform:translate(2px,2px) scale(.94,1.06)}
+  75%{transform:translate(2px,2px) scale(1.03,.98)}
+  100%{transform:translate(2px,2px)}}
+
+/* ================= Statement: language switcher ================= */
+.lang-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.lang-hint{font-family:var(--f-script);font-size:1.45rem;color:var(--rani);line-height:1}
+.lang-switch{display:inline-flex;gap:.25rem;padding:.3rem;border-radius:999px;background:var(--cream2);
+  box-shadow:inset 0 0 0 2px var(--ink),3px 3px 0 var(--ink);
+  transform:rotate(-1.5deg);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.lang-switch:hover{transform:rotate(0)}
+.lang-switch button{min-width:3.2rem;padding:.4rem .95rem;border-radius:999px;
+  font-family:var(--f-sub);font-weight:700;font-size:1rem;line-height:1.35;
+  transition:background .3s,color .3s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.lang-switch button.deva{font-family:var(--f-deva);font-weight:600;font-size:1.05rem}
+.lang-switch button:hover{background:var(--lotus);transform:translateY(-2px) rotate(-3deg)}
+.lang-switch button[aria-pressed="true"]{background:var(--rani);color:#fff;animation:langPop .5s cubic-bezier(.34,1.56,.64,1)}
+.lang-switch button[aria-pressed="true"]:hover{background:var(--rani);transform:none}
+.lang-switch button:focus-visible{outline:2px dashed var(--rani);outline-offset:3px}
+@keyframes langPop{0%{transform:scale(.85)}50%{transform:scale(1.12,.92)}100%{transform:scale(1)}}
+
+/* ================= Statement: text & Devanagari ================= */
+.statement .w{display:inline-block}
+.statement .sign span{display:inline-block}
+.statement p.big.is-deva{font-family:var(--f-deva);font-weight:600;
+  font-size:clamp(1.75rem,4.3vw,3.5rem);line-height:1.62;letter-spacing:0;word-spacing:.04em}
+.statement .sign.is-deva{font-family:var(--f-deva);font-weight:500;font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.6}
+
+@media (max-width:600px){
+  .statement p.big{font-size:clamp(1.9rem,8vw,2.4rem);line-height:1.2}
+  .statement p.big.is-deva{font-size:clamp(1.4rem,6.4vw,1.9rem);line-height:1.72}
+  .lang-hint{font-size:1.25rem}
+}
+/* ================= Add to basket: fly-to-cart ================= */
+.fly-dot{position:fixed;left:0;top:0;border-radius:50%;border:3px solid #fff;box-shadow:0 14px 26px -10px rgba(42,26,31,.55);z-index:300;pointer-events:none;will-change:transform}
+.fly-petal{position:fixed;left:0;top:0;z-index:299;pointer-events:none;font-size:1.15rem;line-height:1;color:var(--rani)}
+.icon-btn.ripple::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--rani);pointer-events:none;animation:cartRipple .75s ease-out forwards}
+@keyframes cartRipple{from{transform:scale(1);opacity:.95}to{transform:scale(2);opacity:0}}
+.add:active,.btn-pink:active{transform:scale(.95)}
+.add.added{animation:addPop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes addPop{0%{transform:scale(.88)}60%{transform:scale(1.07)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.icon-btn.ripple::after,.add.added{animation:none}}

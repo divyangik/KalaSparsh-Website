@@ -1,0 +1,92 @@
+/* ================= Home hero slider ================= */
+.kh{position:relative;height:100svh;min-height:640px;overflow:hidden;isolation:isolate;color:#fff;
+  transition:background-color 1.6s ease;--orb:min(40vw,58vh)}
+.kh::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.16),transparent 52%),
+             radial-gradient(ellipse at center,transparent 42%,rgba(0,0,0,.4) 100%)}
+.kh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kh-lotus{position:absolute;left:50%;top:50%;width:min(110vw,1100px);translate:-50% -50%;color:#fff;opacity:.06;z-index:0;animation:kh-spin 90s linear infinite}
+
+/* nothing starts until the loader finishes */
+.kh:not(.is-ready) .in{animation-play-state:paused}
+
+/* ---------- big name ---------- */
+.kh-title-wrap{position:absolute;inset:0;z-index:1;display:grid;place-items:center;pointer-events:none}
+.kh-title{grid-area:1/1;font-family:'Baloo 2',var(--f-sub),sans-serif;font-weight:800;
+  font-size:min(calc(150vw / var(--len)),17rem);line-height:1;letter-spacing:.01em;white-space:nowrap;
+  text-shadow:0 14px 40px rgba(0,0,0,.18)}
+.kh-title.in{animation:kh-t-in 1.2s ease .7s both}
+.kh-title.out{animation:kh-t-out .8s ease both}
+@keyframes kh-t-in{from{opacity:0;filter:blur(16px);transform:scale(1.06)}to{opacity:1;filter:none;transform:none}}
+@keyframes kh-t-out{to{opacity:0;filter:blur(14px);transform:scale(.95)}}
+
+/* ---------- main piece ---------- */
+.kh-stage{position:absolute;inset:0;margin:auto;width:var(--orb);height:var(--orb);z-index:3}
+.kh-ring{position:absolute;inset:-7%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.4);animation:kh-spin 60s linear infinite reverse}
+.kh-orb{position:absolute;inset:0;border-radius:50%;box-shadow:0 40px 70px -25px rgba(0,0,0,.6)}
+.kh-orb-face{width:100%;height:100%;border-radius:50%;overflow:hidden;border:clamp(5px,.8vw,10px) solid #fff;background:rgba(255,255,255,.2)}
+.kh-orb-face.spin{animation:kh-spin 80s linear infinite}
+.kh-orb-face img{width:100%;height:100%;object-fit:cover}
+.kh-orb.in{animation:kh-drop 1.7s cubic-bezier(.22,1,.36,1) .45s both}
+.kh-orb.out{animation:kh-orb-out 1.05s cubic-bezier(.55,0,.45,1) both}
+@keyframes kh-drop{0%{transform:translateY(-115vh) rotate(-140deg);opacity:0}30%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes kh-orb-out{to{transform:translateY(30vh) rotate(35deg) scale(.82);opacity:0}}
+@keyframes kh-spin{to{transform:rotate(360deg)}}
+
+/* ---------- flying pieces ---------- */
+.kh-layer{position:absolute;inset:0;pointer-events:none}
+.kh-layer.back{z-index:2}
+.kh-layer.front{z-index:4}
+.kh-p{position:absolute;width:var(--s);aspect-ratio:1}
+.kh-p.in{animation:kh-fly 2s cubic-bezier(.22,1,.36,1) var(--d) both}
+.kh-p.out{animation:kh-p-out .9s ease both}
+.kh-float{display:block;width:100%;height:100%;animation:kh-float 6s ease-in-out infinite alternate}
+@keyframes kh-fly{0%{transform:translateY(-95vh) rotate(calc(var(--r) - 220deg));opacity:0}30%{opacity:1}100%{transform:rotate(var(--r));opacity:1}}
+@keyframes kh-p-out{from{transform:rotate(var(--r))}to{transform:translateY(40px) rotate(var(--r)) scale(.6);opacity:0}}
+@keyframes kh-float{from{transform:translateY(-9px) rotate(-6deg)}to{transform:translateY(11px) rotate(6deg)}}
+
+.kh-shape{display:block;width:100%;height:100%;margin:auto}
+.kh-shape.petal{width:68%;background:linear-gradient(160deg,#FFD6E8,#F7B6D2 40%,#E0559A);border-radius:50% 50% 50% 50%/65% 65% 35% 35%}
+.kh-shape.leaf{height:58%;margin-top:21%;background:linear-gradient(135deg,#3AA76D,#17603A);border-radius:0 100% 0 100%}
+.kh-shape.mirror{width:58%;height:58%;margin-top:21%;border-radius:3px;transform:rotate(45deg);
+  background:linear-gradient(135deg,#fff,#c9ced6 55%,#fff);box-shadow:0 0 18px rgba(255,255,255,.7)}
+.kh-shape.marigold{border-radius:50%;
+  background:radial-gradient(circle,#E2561A 0 17%,transparent 18%),repeating-conic-gradient(#F6C21A 0 12deg,#F29A1A 12deg 24deg);
+  box-shadow:0 10px 22px -8px rgba(0,0,0,.4)}
+.kh-shape.glow{width:40%;height:40%;margin-top:30%;border-radius:50%;background:#FFC24B;box-shadow:0 0 18px 8px rgba(255,170,40,.6)}
+.kh-thumb{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;border:4px solid #fff;
+  background:rgba(255,255,255,.25);box-shadow:0 18px 30px -12px rgba(0,0,0,.45)}
+.kh-thumb img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- copy ---------- */
+.kh-copy{position:absolute;z-index:6;left:clamp(1.1rem,4vw,3.5rem);bottom:clamp(2rem,9vh,5rem);max-width:min(25rem,80vw)}
+.kh-kicker{font-weight:500;letter-spacing:.06em;opacity:.9}
+.kh-kicker .deva{color:#FFE08A;font-size:1.2rem}
+.kh-swap{display:grid}
+.kh-line{grid-area:1/1;font-size:1.02rem;line-height:1.5;opacity:.92;margin:.6rem 0 1.4rem}
+.kh-line.in{animation:kh-l-in .9s ease .8s both}
+.kh-line.out{animation:kh-l-out .6s ease both}
+@keyframes kh-l-in{from{opacity:0;transform:translateY(12px)}to{opacity:.92;transform:none}}
+@keyframes kh-l-out{to{opacity:0;transform:translateY(-8px)}}
+.kh-ctas{display:flex;gap:.7rem;align-items:center}
+.kh-wa{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8);transition:background .3s,box-shadow .3s}
+.kh-wa:hover{background:#1FA855;box-shadow:none}
+
+/* ---------- controls ---------- */
+.kh-ctrl{position:absolute;z-index:6;right:clamp(1.1rem,4vw,3.5rem);bottom:clamp(2rem,9vh,5rem);display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.kh-count{font-family:var(--f-sub);font-weight:700;letter-spacing:.1em}
+.kh-count i{font-style:normal;opacity:.55}
+.kh-arrow{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);transition:background .3s,color .3s}
+.kh-arrow:hover{background:#fff;color:var(--ink)}
+.kh .kh-cue{z-index:6;color:#fff}
+.kh .kh-cue i{background-image:linear-gradient(#fff 50%,transparent 50%)}
+
+/* ---------- mobile ---------- */
+@media (max-width:760px){
+  .kh{--orb:70vw}
+  .kh-stage,.kh-title-wrap{bottom:18%}
+  .kh-p{width:calc(var(--s) * 1.4)}
+  .kh-ctrl{flex-direction:row;top:6.2rem;bottom:auto}
+  .kh-arrow{width:40px;height:40px}
+  .kh-cue{display:none}
+}
