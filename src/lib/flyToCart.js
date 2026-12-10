@@ -32,7 +32,8 @@ export function flyToCart({ from, src, tint }) {
     const dot = document.createElement('div');
     dot.className = 'fly-dot';
     dot.style.width = dot.style.height = size + 'px';
-    dot.style.background = `${tint || '#F7B6D2'} ${src ? `url("${src}") center/cover no-repeat` : ''}`;
+    const safeSrc = src ? String(src).replace(/["'()\\\n\r]/g, '') : '';
+    dot.style.background = `${tint || '#F7B6D2'} ${safeSrc ? `url("${safeSrc}") center/cover no-repeat` : ''}`;
     document.body.appendChild(dot);
     gsap.set(dot, { x: sx - size / 2, y: sy - size / 2, scale: 0 });
 

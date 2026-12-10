@@ -69,6 +69,10 @@ export default function Products() {
 
   const upload = async (file) => {
     if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type))
+      return setErr("Only JPG, PNG or WebP images are allowed");
+    if (file.size > 2 * 1024 * 1024)
+      return setErr("Image is too large — please keep it under 2 MB");
     setBusy(true);
     setErr("");
     const path = `${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g, "_")}`;
@@ -383,7 +387,7 @@ export default function Products() {
                 <div>
                   <input
                     type="file"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                     onChange={(e) => upload(e.target.files[0])}
                   />
                   <input

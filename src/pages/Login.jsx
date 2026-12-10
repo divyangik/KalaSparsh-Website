@@ -20,7 +20,10 @@ export default function Login() {
   );
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
-  const next = params.get("next");
+  // only same-site paths are allowed (blocks open-redirects like //evil.com or https://evil.com)
+  const rawNext = params.get("next");
+  const next =
+    rawNext && /^\/(?!\/)[\w\-./?=&%#:@+,~]*$/.test(rawNext) ? rawNext : null;
   useEffect(() => {
     document.title = "Login — KalaSparsh";
   }, []);
@@ -44,8 +47,8 @@ export default function Login() {
       if (!f.full_name.trim()) return setErr("Please enter your name");
       if (!/^[6-9]\d{9}$/.test(f.mobile.replace(/\D/g, "").slice(-10)))
         return setErr("Please enter a valid 10-digit mobile number");
-      if (f.password.length < 6)
-        return setErr("Password must be at least 6 characters");
+      if (f.password.length < 8)
+        return setErr("Password must be at least 8 characters");
     }
     setBusy(true);
     try {

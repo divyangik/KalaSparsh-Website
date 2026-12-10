@@ -4,7 +4,10 @@ import { byProduct, download, summarize, toCSV } from "../../lib/accounts.js";
 import { dt, PAY_STATUS } from "../../lib/orders.js";
 import { Head, Stat, inr } from "./ui.jsx";
 
-const iso = (d) => d.toISOString().slice(0, 10);
+// local calendar date (NOT toISOString, which shifts to UTC and breaks IST)
+const iso = (d) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const localDay = (s) => new Date(`${s}T00:00:00`);
 const PRESETS = [
   ["Today", () => [new Date(), new Date()]],
   [
@@ -42,12 +45,12 @@ export default function Accounts() {
   useEffect(() => {
     setData(null);
     (async () => {
-      const end = new Date(to);
+      const end = localDay(to);
       end.setDate(end.getDate() + 1);
       const { data: orders } = await supabase
         .from("orders")
         .select("*, order_items(*)")
-        .gte("created_at", new Date(from).toISOString())
+        .gte("created_at", localDay(from).toISOString())
         .lt("created_at", end.toISOString())
         .order("created_at")
         .limit(5000);
